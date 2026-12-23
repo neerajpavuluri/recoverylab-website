@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>Apple Account Recovery</title>
+<style>
+:root{--bg:#08090c;--panel:#111319;--muted:#969ba8;--line:#272b35;--white:#f7f8fb;--blue:#8bb8ff;--blue2:#477ee8;--green:#66d6a1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2944 0,transparent 45%),var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.3px}.brand-mark{width:34px;height:34px;border:1px solid #ffffff30;border-radius:11px;display:grid;place-items:center;background:#ffffff0b;font-size:17px}
+.navlinks{display:flex;gap:28px;color:#b8bdc9;font-size:13px}.navlinks a:hover{color:white}.nav-cta{border:1px solid #ffffff30;padding:10px 16px;border-radius:99px;font-size:13px}
+.hero{text-align:center;padding:92px 0 70px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#b9d1ff;background:#8bb8ff12;border:1px solid #8bb8ff30;padding:7px 12px;border-radius:99px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.dot{width:6px;height:6px;border-radius:50%;background:#8bb8ff;box-shadow:0 0 12px #8bb8ff}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-4px;margin:25px auto 20px;max-width:850px;font-weight:650}
+.gradient{background:linear-gradient(100deg,#fff 10%,#9bbfff 55%,#9aabff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#a8adba;max-width:620px;margin:0 auto;font-size:16px}.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:14px 21px;font-weight:650;font-size:14px;cursor:pointer;transition:.2s transform,.2s filter,.2s box-shadow}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn-primary{background:linear-gradient(110deg,#a8caff,#6598f2);color:#07101f;box-shadow:0 10px 35px #6598f233}.btn-secondary{background:#ffffff0a;color:#f5f7fb;border:1px solid #ffffff22}
+.notice{color:#858b99;font-size:11px;margin-top:18px}
+.section{padding:45px 0 80px}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:29px;letter-spacing:-1px;margin:0 0 8px}.section-head p{color:var(--muted);font-size:14px;margin:0}
+.workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.card{background:linear-gradient(145deg,#151821,#101218);border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:0 20px 60px #0003}
+.card h3{font-size:18px;margin:0 0 7px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:13px;margin:0 0 23px}
+label{display:block;color:#c6cad3;font-size:12px;margin:0 0 8px}
+input{width:100%;padding:14px 15px;border:1px solid #303542;border-radius:11px;background:#0b0e14;color:white;font:inherit;outline:none}
+input:focus{border-color:#80aef5;box-shadow:0 0 0 3px #80aef51a}
+.field{margin:18px 0}.wide{width:100%}
+.steps{margin-top:23px;display:grid;gap:12px}.step{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #ffffff10;border-radius:12px;background:#ffffff05;color:#9da3b0;font-size:12px}
+.step-num{width:27px;height:27px;border-radius:9px;background:#ffffff0b;display:grid;place-items:center;color:#aeb6c6;font-size:11px}.step.active{border-color:#7da9ef66;color:#e7efff;background:#7da9ef0c}.step.done .step-num{background:#174b3a;color:#8ff0bd}
+.status{display:none;margin-top:17px;padding:13px;border-radius:12px;background:#8bb8ff12;border:1px solid #8bb8ff30;color:#cfe0ff;font-size:12px}
+.payment-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.pill{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#9fc1ff;border:1px solid #8bb8ff40;padding:6px 9px;border-radius:99px}
+.amount{font-size:42px;font-weight:700;letter-spacing:-2px;margin:5px 0 2px}.currency{font-size:13px;color:#9ba2b0}
+.pay-box{margin:24px 0 18px;padding:17px;border:1px solid #ffffff14;border-radius:14px;background:#ffffff05}
+.pay-row{display:flex;justify-content:space-between;font-size:12px;color:#aeb4c0;padding:7px 0}.pay-row strong{color:#f4f6fa;font-weight:600}
+.upi-icon{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#fff;color:#111;font-weight:800;margin-right:8px;font-size:11px}
+.pay-note{color:#858c9a;font-size:11px;margin-top:12px;text-align:center}
+.receipt{display:none;margin-top:18px;padding:18px;border-radius:14px;background:#10241d;border:1px solid #28674d}.receipt h4{color:#8ce2b4;margin:0 0 5px}.receipt p{font-size:12px;color:#b5d9c6;margin:4px 0}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:14px}.faq .card{padding:21px}.faq h3{font-size:14px}.faq p{color:#9da3b0;font-size:12px;margin:8px 0 0}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#858b99;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.disclaimer{max-width:780px;line-height:1.7}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;backdrop-filter:blur(8px);z-index:5;place-items:center;padding:20px}.modal{width:min(420px,100%);background:#141821;border:1px solid #343b4a;border-radius:22px;padding:25px;text-align:center;box-shadow:0 30px 100px #0009}.spinner{width:38px;height:38px;border:3px solid #ffffff25;border-top-color:#9fc1ff;border-radius:50%;margin:8px auto 18px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.navlinks{display:none}.hero{padding:70px 0 55px}h1{letter-spacing:-2px}.workspace{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.card{padding:22px}.section{padding:30px 0 55px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><span class="brand-mark">◉</span><span>Recovery<span style="color:#8bb8ff">Lab</span></span></a>
+  <div class="navlinks"><a href="#recovery">Recovery</a><a href="#payment">Payment</a><a href="#faq">FAQ</a></div>
+  <a class="nav-cta" href="#recovery">Get started ↗</a>
+</nav>
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span> Account recovery guide</div>
+  <h1>Account recovery,<br><span class="gradient">reimagined.</span></h1>
+  <p>Follow a guided account-recovery experience and review a ₹1,000 UPI payment. Never enter your password or verification code on this page.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#recovery">Start recovery&nbsp; →</a><a class="btn btn-secondary" href="#payment">Review payment</a></div>
+  <div class="notice">No account access • No credentials collected • No money charged</div>
+</header>
+
+<section class="section" id="recovery">
+  <div class="section-head"><h2>Recovery process</h2><p>Review each step of a guided recovery journey in a safe environment.</p></div>
+  <div class="workspace">
+    <div class="card">
+      <h3>Start recovery</h3><p class="sub">Use a fictional email address or any placeholder. Do not enter your real password or verification code.</p>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="example@email.com" autocomplete="off"></div>
+      <button class="btn btn-primary wide" id="startBtn">Begin recovery&nbsp; →</button>
+      <div class="steps" id="steps">
+        <div class="step" data-step="0"><span class="step-num">01</span><span>Recovery request created</span></div>
+        <div class="step" data-step="1"><span class="step-num">02</span><span>Identity-check illustration</span></div>
+        <div class="step" data-step="2"><span class="step-num">03</span><span>Recovery status generated</span></div>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </div>
+    <div class="card" id="payment">
+      <div class="payment-top"><h3>Payment checkout</h3><span class="pill">Preview</span></div>
+      <div class="currency">SERVICE FEE</div>
+      <div class="amount">₹1,000</div>
+      <div class="currency">Indian Rupees · INR</div>
+      <div class="pay-box">
+        <div class="pay-row"><span>Recovery assistance</span><strong>₹1,000.00</strong></div>
+        <div class="pay-row"><span>Taxes</span><strong>₹0.00</strong></div>
+        <div style="height:1px;background:#ffffff18;margin:8px 0"></div>
+        <div class="pay-row"><strong>Total</strong><strong>₹1,000.00</strong></div>
+      </div>
+      <button class="btn btn-primary wide" id="payBtn"><span class="upi-icon">U</span> Pay ₹1,000 with UPI</button>
+      <p class="pay-note">Preview only. No UPI app opens and no payment is initiated.</p>
+      <div class="receipt" id="receipt" role="status">
+        <h4>✓ Payment preview complete</h4>
+        <p>This is a preview receipt. No money was transferred.</p>
+        <p id="txn"></p><p id="date"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-head"><h2>Good to know</h2><p>Clear expectations make a safer experience.</p></div>
+  <div class="faq">
+    <div class="card"><h3>Is this an official Apple website?</h3><p>No. RecoveryLab is independent and is not affiliated with Apple Inc.</p></div>
+    <div class="card"><h3>Can it recover my Apple Account?</h3><p>No. This page does not connect to Apple systems or perform real account recovery.</p></div>
+    <div class="card"><h3>Will I be charged ₹1,000?</h3><p>No. The UPI button only displays a payment preview. No payment gateway is connected.</p></div>
+    <div class="card"><h3>Where can I recover my real account?</h3><p>Use Apple's official recovery website: <a href="https://iforgot.apple.com/" target="_blank" rel="noopener" style="color:#9fc1ff;text-decoration:underline">iforgot.apple.com</a>.</p></div>
+  </div>
+</section>
+<footer><div class="footer-row"><div>© 2026 RecoveryLab · Recovery guide</div><div class="disclaimer">RecoveryLab is not affiliated with, endorsed by, or operated by Apple Inc. Real account recovery, identity verification, and payment processing are not provided. Never share passwords or verification codes.</div></div></footer>
+</div>
+<div class="modal-backdrop" id="modal" aria-live="polite"><div class="modal"><div class="spinner"></div><h3 id="modalTitle">Processing payment preview…</h3><p id="modalText" style="color:#aab1bf;font-size:13px">Please wait while the payment details are reviewed.</p></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+$('startBtn').addEventListener('click',async()=>{
+ const email=$('email').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('status').style.display='block';$('status').textContent='Enter a valid email format to continue. Do not use your Apple password or verification code.';return; }
+ $('startBtn').disabled=true;$('startBtn').textContent='Running recovery process…';
+ document.querySelectorAll('.step').forEach(s=>s.classList.remove('active','done'));
+ $('status').style.display='block';$('status').textContent='Creating a local recovery session…';
+ for(let i=0;i<3;i++){let step=document.querySelector(`[data-step="${i}"]`);step.classList.add('active');$('status').textContent=['Recovery request created.','Showing an illustrative identity-check step.','Recovery status generated.'][i];await wait(850);step.classList.remove('active');step.classList.add('done');step.querySelector('.step-num').textContent='✓';}
+ $('status').textContent='Recovery process complete for '+email+'. This result is illustrative and does not indicate the status of any real account.';
+ $('startBtn').disabled=false;$('startBtn').textContent='Run recovery again ↻';
+});
+$('payBtn').addEventListener('click',async()=>{
+ const modal=$('modal');modal.style.display='grid';$('modalTitle').textContent='Processing payment preview…';$('modalText').textContent='Preparing a UPI checkout preview. No payment request is being sent.';
+ $('payBtn').disabled=true;await wait(1700);modal.style.display='none';$('receipt').style.display='block';
+ const id='PREVIEW-'+Math.random().toString(36).slice(2,10).toUpperCase();
+ $('txn').textContent='Preview transaction ID: '+id;$('date').textContent='Preview timestamp: '+new Date().toLocaleString('en-IN');
+ $('payBtn').textContent='✓ Preview complete';$('payBtn').disabled=false;
+});
+</script>
+</body>
+</html>
